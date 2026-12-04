@@ -128,6 +128,9 @@ footer{border-top:1px solid var(--rule-dark);padding:28px 0 52px;display:flex;ju
 .correction-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:24px 0 0;border-top:1px solid var(--rule)}
 .correction-summary p{font:14px/1.65 ui-sans-serif,system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
 .correction-summary strong{color:var(--ink)}
+.request{max-width:43rem;margin:2.5rem 0}
+.request h3{font:normal clamp(1.6rem,3vw,2.25rem)/1.15 Georgia,serif;margin:0 0 1rem;scroll-margin-top:1.5rem}
+.request p{font:1rem/1.65 ui-sans-serif,system-ui,sans-serif;margin:.75rem 0}
 @media(max-width:700px){.correct-hero{padding:48px 0}.correct-grid{grid-template-columns:1fr;gap:20px}.correct-aside{max-width:580px}.correction-summary{grid-template-columns:1fr;gap:16px}}
 @media(max-width:410px){.correct-hero h1{font-size:clamp(55px,12vw,76px)}.nav{gap:10px;font-size:10px}.wordmark{font-size:18px}}
 
@@ -178,6 +181,7 @@ header{flex-wrap:wrap}
   <h1 id="correction-title">When the work <em>changes.</em></h1>
   <p class="hero-lead">A mistake does not become true by being beautifully presented. And a correction is worth more than the appearance of certainty.</p>
   <p class="hero-sub">We want the work to remain open to what is true—even when that means changing what we previously said, made, or believed we understood.</p>
+  <a class="textlink" href="#request-a-correction">Request a correction or removal <span class="arrow" aria-hidden="true">↓</span></a>
 </section>
 <section class="section" id="entries" aria-labelledby="entry-title">
   <div class="split">
@@ -224,7 +228,12 @@ header{flex-wrap:wrap}
     <div><strong>Test the alternative.</strong><p>Seek contrary evidence, name uncertainty and understand what would change the judgment.</p></div>
     <div><strong>Preserve the correction.</strong><p>Show what changed and why, rather than silently rewriting the earlier account.</p></div>
   </div>
-  <p class="statement">For questions, feedback, or corrections, email <a href="mailto:hello@agapomen.org">hello@agapomen.org</a>. If you spotted an error, include the page and the passage so we can find it.</p>
+  <section class="request" aria-labelledby="request-a-correction">
+    <h3 id="request-a-correction" tabindex="-1">Request a correction or removal</h3>
+    <p>If a passage or image identifies you or someone else, email <a href="mailto:hello@agapomen.org">hello@agapomen.org</a>. Tell us which page you mean and what you’d like changed. You can ask us to correct a detail, cover part of an image, or take something down. A page link is enough to start.</p>
+    <p>We can change what appears on this website. Earlier public versions on GitHub and copies readers have saved or shared may remain available.</p>
+    <p>For general questions, ideas, or website errors, you can also <a href="https://github.com/imadeyourday/agapomen-site/issues">open a public issue on GitHub</a>. Please keep names and private details in email.</p>
+  </section>
   <a class="textlink" href="index.html">Return to Agapomen <span class="arrow" aria-hidden="true">→</span></a>
 </section>
 </main>
