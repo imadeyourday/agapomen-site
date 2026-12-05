@@ -11,6 +11,13 @@ from playwright.sync_api import sync_playwright
 
 WIDTHS = (320, 390, 561, 701, 761, 768, 901, 1024, 1440)
 
+# These pages promise a direct route. Other pages still receive layout checks.
+REQUEST_PAGES = (
+    "index.html", "mitra/index.html", "corrections.html", "free-reading.html",
+    "i-picked-jupiter.html", "five-minutes-in.html",
+    "note-001.html", "note-002.html", "note-003.html",
+)
+
 # Measure text fragments, too. Clipping overflow can hide a scrollbar and lose text.
 CHECK = r"""async ({scale, spacing}) => {
     const root = document.documentElement;
@@ -103,7 +110,7 @@ def main():
 
         # Follow the real keyboard route. Stop at the mail link without opening email.
         page.set_viewport_size({"width": 320, "height": 800})
-        for path in files:
+        for path in REQUEST_PAGES:
             page.goto(origin + quote(path))
             page.add_style_tag(content=":root { font-size: 200% !important }")
             request = page.get_by_role("link", name="Request a correction or removal", exact=True)
@@ -122,7 +129,7 @@ def main():
             address = page.locator(":focus")
             assert address.get_attribute("href") == "mailto:hello@agapomen.org", path
             assert address.inner_text().strip() == "hello@agapomen.org", path
-        print(f"{len(files)} keyboard routes to the private email address passed")
+        print(f"{len(REQUEST_PAGES)} keyboard routes to the private email address passed")
         browser.close()
         server.shutdown()
     print(f"{len(files)} pages, {total} cases, {failed} failures")
