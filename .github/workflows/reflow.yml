@@ -1,0 +1,17 @@
+name: Check reading layouts
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reflow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          pip install --only-binary=:all: playwright==1.56.0
+          python _tests/reflow.py . --spacing --chromium "$(which google-chrome)"
