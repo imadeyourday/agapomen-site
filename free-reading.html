@@ -30,7 +30,7 @@
     .skip{position:absolute;top:-8rem;left:1rem;padding:.75rem 1rem;background:var(--ink);color:var(--paper);z-index:3}
     .skip:focus{top:.6rem}
     .shell{width:min(100% - 3rem,62rem);margin-inline:auto}
-    .header{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:6rem;border-bottom:1px solid var(--line)}
+    .header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;min-height:6rem;border-bottom:1px solid var(--line)}
     .brand{display:flex;align-items:center;gap:.65rem;min-height:2.75rem;font:1.55rem/1 var(--serif);letter-spacing:.03em;text-decoration:none}
     .brand img{width:2.5rem;height:2.5rem}
     .nav{display:flex;gap:1.25rem;flex-wrap:wrap}
@@ -43,16 +43,19 @@
     .primary{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.5rem;min-height:3rem;border-radius:3rem;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
     .primary:hover{background:var(--rust)}
     .sections{margin-top:clamp(3.25rem,8vw,5.5rem);border-top:1px solid var(--line)}
-    section{display:grid;grid-template-columns:minmax(8rem,.6fr) minmax(0,1.5fr);gap:2rem;padding:2rem 0;border-bottom:1px solid var(--line)}
+    section{display:flex;flex-wrap:wrap;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--line)}
+    section > h2{flex:1 1 11rem}
+    section > :last-child{flex:2.5 1 23rem}
     h2{font:400 clamp(1.65rem,3.4vw,2.2rem)/1.18 var(--serif);letter-spacing:-.025em;margin:0}
     section p{margin:0;color:var(--muted);max-width:39rem}
     section p+p{margin-top:.8rem}
     .small{font-size:.9rem;color:var(--muted)}
-    .footer{border-top:1px solid var(--line);padding:1.5rem 0 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;font-size:.9rem;color:var(--muted)}
+    .footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:1.5rem 0 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;font-size:.9rem;color:var(--muted)}
     .footer a{min-height:2.75rem;display:inline-flex;align-items:center}
-    @media(max-width:660px){.header{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.85rem 0}.nav{gap:1.1rem}.shell{width:calc(100% - 2.5rem)}main{padding:3rem 0}.sections{margin-top:3rem}section{grid-template-columns:1fr;gap:.75rem;padding:1.65rem 0}.footer{align-items:flex-start;flex-direction:column;gap:.25rem}.lead{font-size:1.08rem}}
+    @media(max-width:660px){.header{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.85rem 0}.nav{gap:1.1rem}.shell{width:calc(100% - 2.5rem)}main{padding:3rem 0}.sections{margin-top:3rem}section{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;padding:1.65rem 0}.footer{align-items:flex-start;flex-direction:column;gap:.25rem}.lead{font-size:1.08rem}}
     @media(max-width:360px){.shell{width:calc(100% - 2rem)}.nav{gap:.7rem}h1{font-size:3.15rem}}
   </style>
+  <link rel="stylesheet" href="reading-layout.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -81,7 +84,7 @@
         </section>
         <section aria-labelledby="correction">
           <h2 id="correction">Keep us accountable.</h2>
-          <p>Truthful work should be open to correction. <a href="corrections.html">See our correction record</a> or write to <a href="mailto:hello@agapomen.org">hello@agapomen.org</a>. This project is written and built with AI assistance under human editorial responsibility.</p>
+          <p><a href="corrections.html#request-a-correction">Request a correction or removal</a>. <a href="corrections.html">See our correction record</a> or write to <a href="mailto:hello@agapomen.org">hello@agapomen.org</a>. This project is written and built with AI assistance under human editorial responsibility.</p>
         </section>
       </div>
       <p class="small">This is an explanation of the free reader, not a request for contributions.</p>

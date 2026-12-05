@@ -29,7 +29,6 @@
   <link rel="stylesheet" href="../stories.css">
   <style>
     html{scroll-padding-top:1.5rem}
-    .shell{padding-left:clamp(1.25rem,4vw,3rem);padding-right:clamp(1.25rem,4vw,3rem)}
     .skip:focus{z-index:1}
     .story-intro{margin:1.55rem 0 0;font:1.14rem/1.7 system-ui,sans-serif;color:var(--muted)}
     .narrative{margin-top:2.25rem;padding-top:0}
@@ -39,11 +38,11 @@
     .narrative section p:last-child{margin:0}
     .sources{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
     .sources a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--rust)}
-    .narrative{overflow-wrap:break-word}
     .footer-links{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem}
     .footer-links a{margin:0;min-height:2.75rem;display:inline-flex;align-items:center}
     @media(max-width:34rem){.narrative section{padding-top:1.6rem}.narrative section+section{margin-top:1.7rem}}
   </style>
+  <link rel="stylesheet" href="../reading-layout.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -91,7 +90,7 @@
     </main>
     <footer>
       <p>Written and built through human–AI collaboration, with human responsibility for publication.</p>
-      <div class="footer-links"><a href="../corrections.html">Corrections</a><a href="mailto:hello@agapomen.org">Email Agapomen</a></div>
+      <div class="footer-links"><a href="../corrections.html">Corrections</a><a href="../corrections.html#request-a-correction">Request a correction or removal</a><a href="mailto:hello@agapomen.org">Email Agapomen</a></div>
     </footer>
   </div>
 </body>

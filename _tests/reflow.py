@@ -95,6 +95,34 @@ def main():
                             print(f"FAIL {path} {width}px {scale * 100}%{extra}")
                             for issue in issues:
                                 print(f"  {issue}")
+        print(f"Browser: {browser.version}")
+        page.set_viewport_size({"width": 768, "height": 900})
+        page.goto(origin + "corrections.html")
+        print("Record heading width at 768px:",
+              page.locator("#entry-three").bounding_box()["width"])
+
+        # Follow the real keyboard route. Stop at the mail link without opening email.
+        page.set_viewport_size({"width": 320, "height": 800})
+        for path in files:
+            page.goto(origin + quote(path))
+            page.add_style_tag(content=":root { font-size: 200% !important }")
+            request = page.get_by_role("link", name="Request a correction or removal", exact=True)
+            if request.count() != 1 or not request.is_visible():
+                raise AssertionError(f"Missing or ambiguous request link: {path}")
+            for _ in range(1 + page.locator("a, button, input, summary, [tabindex]").count()):
+                page.keyboard.press("Tab")
+                if request.evaluate("e => e === document.activeElement"):
+                    break
+            else:
+                raise AssertionError(f"Request link unreachable by Tab: {path}")
+            page.keyboard.press("Enter")
+            page.wait_for_url(origin + "corrections.html#request-a-correction")
+            page.wait_for_function("document.activeElement.id === 'request-a-correction'")
+            page.keyboard.press("Tab")
+            address = page.locator(":focus")
+            assert address.get_attribute("href") == "mailto:hello@agapomen.org", path
+            assert address.inner_text().strip() == "hello@agapomen.org", path
+        print(f"{len(files)} keyboard routes to the private email address passed")
         browser.close()
         server.shutdown()
     print(f"{len(files)} pages, {total} cases, {failed} failures")

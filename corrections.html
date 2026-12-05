@@ -16,10 +16,10 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.68 Georgia,"Times New Roman",serif}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 a:focus-visible{outline:3px solid var(--oxide);outline-offset:4px}
-.skip{position:absolute;top:-100px;left:14px;padding:12px 18px;background:var(--white);z-index:100}
+.skip{position:absolute;top:-10rem;left:14px;padding:12px 18px;background:var(--white);z-index:100}
 .skip:focus{top:10px}
 .sheet{max-width:1190px;margin:auto;padding:0 clamp(20px,5vw,74px)}
 .utility,.eyebrow,.nav,.tiny,.folio,.step-tag,.note-label,.foottext{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -27,7 +27,7 @@ a:focus-visible{outline:3px solid var(--oxide);outline-offset:4px}
 header{position:relative;border-bottom:1px solid var(--rule-dark);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0 22px}
 .wordmark{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font:600 22px/1.1 Georgia,"Times New Roman",serif;letter-spacing:.15em}
 .head-side{display:flex;align-items:center;gap:32px}
-.issue{color:var(--muted);white-space:nowrap}
+.issue{color:var(--muted)}
 .nav{display:flex;align-items:center;gap:26px;font-size:12px;font-weight:650;letter-spacing:.04em}
 .nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px}
 .nav a:hover{border-color:currentColor}
@@ -37,9 +37,9 @@ header{position:relative;border-bottom:1px solid var(--rule-dark);display:flex;a
 h1{font-weight:400;letter-spacing:-.072em;font-size:clamp(72px,10.9vw,150px);line-height:.93;margin:26px 0 26px}
 h1 span{display:block}
 h1 span:last-child{font-style:italic;padding-left:clamp(15px,3vw,46px);color:var(--oxide)}
-.hero-lead{font:clamp(19px,2vw,23px)/1.5 Georgia,"Times New Roman",serif;max-width:555px;margin:18px 0 22px}
-.hero-sub{max-width:590px;font-size:16px;line-height:1.7;color:var(--muted);margin:0 0 30px}
-.textlink{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:9px}
+.hero-lead{font:clamp(1.1875rem,2vw,1.4375rem)/1.5 Georgia,"Times New Roman",serif;max-width:555px;margin:18px 0 22px}
+.hero-sub{max-width:590px;font-size:1rem;line-height:1.7;color:var(--muted);margin:0 0 30px}
+.textlink{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:9px}
 .textlink .arrow{font:25px/1 Georgia,serif;color:var(--oxide);transition:transform .2s}
 .textlink:hover .arrow{transform:translateX(4px)}
 .hero-aside{position:relative;border-left:1px solid var(--rule-dark);padding:25px 0 28px 26px;align-self:end;margin-bottom:11px}
@@ -86,47 +86,28 @@ footer{border-top:1px solid var(--rule-dark);padding:28px 0 52px;display:flex;ju
 .foottext{font-size:12px;line-height:1.65;color:var(--muted);max-width:360px;text-align:right}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) 205px;gap:24px}.hero-aside{padding-left:18px}.hero-aside:after{left:18px}.split{grid-template-columns:120px minmax(0,1fr);gap:28px}.practice-layout{grid-template-columns:minmax(0,1fr) 210px;gap:24px}}
 @media(max-width:700px){header{flex-wrap:wrap;gap:16px}.head-side{gap:16px}.issue{display:none}.hero{grid-template-columns:1fr;padding:52px 0 58px;gap:34px}h1{font-size:clamp(70px,13vw,105px);margin:17px 0 26px}.hero-aside{padding:14px 0 19px 20px;margin:0;max-width:440px;align-self:start;display:grid;grid-template-columns:1fr 1.1fr;column-gap:14px;align-items:center}.hero-aside .eyebrow{grid-column:1 / -1}.aside-mark{font-size:43px;margin:7px 0}.aside-small{font-size:12px}.hero-aside:after{left:20px}.section{padding:65px 0}.split{grid-template-columns:1fr;gap:14px}.folio{display:flex;align-items:center;gap:12px;padding:0}.folio .line{margin:0;width:28px}.practice-layout{grid-template-columns:1fr;gap:36px}.margin-note{max-width:550px}.record-inner{grid-template-columns:1fr;gap:27px}.after{padding:65px 0}.definition{grid-template-columns:1fr;gap:20px}}
-@media(max-width:410px){.sheet{padding:0 19px}.wordmark{font-size:19px}.nav{font-size:11px;gap:12px}h1{font-size:clamp(64px,13vw,80px)}.hero-sub{font-size:15px}.interval{align-items:flex-start;flex-direction:column;gap:6px}.hero-aside{grid-template-columns:1fr}.aside-small{max-width:260px;margin-bottom:7px}.record{padding:45px 26px}.record:before{left:9px;right:9px;top:9px;bottom:9px}.fieldnotes li{grid-template-columns:40px 1fr;font-size:16px}.ledger-line{grid-template-columns:1fr 1fr}.section{padding:55px 0}h2{font-size:41px}footer{flex-direction:column;gap:10px}.foottext{text-align:left}}
+@media(max-width:410px){.sheet{padding:0 19px}.wordmark{font-size:19px}.nav{font-size:11px;gap:12px}h1{font-size:clamp(64px,13vw,80px)}.hero-sub{font-size:1rem}.interval{align-items:flex-start;flex-direction:column;gap:6px}.hero-aside{grid-template-columns:1fr}.aside-small{max-width:260px;margin-bottom:7px}.record{padding:45px 26px}.record:before{left:9px;right:9px;top:9px;bottom:9px}.fieldnotes li{grid-template-columns:40px 1fr;font-size:16px}.ledger-line{grid-template-columns:1fr 1fr}.section{padding:55px 0}h2{font-size:41px}footer{flex-direction:column;gap:10px}.foottext{text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.textlink .arrow{transition:none}}
-
-/* Second note: same visual grammar, no new image/brand conventions. */
-.note-hero{display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(24px,6vw,90px);padding:82px 0 74px;border-bottom:1px solid var(--rule)}
-.note-hero h1{font-size:clamp(51px,8vw,104px);line-height:1;max-width:850px;margin:22px 0 24px}
-.note-hero h1 em{color:var(--oxide);font-weight:400}
-.note-lead{font-size:clamp(20px,2.4vw,27px);line-height:1.55;max-width:650px}
-.entry{display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(24px,6vw,90px);padding:67px 0;border-bottom:1px solid var(--rule)}
-.entry-body{max-width:690px;font-size:19px;line-height:1.8}
-.entry-body p{margin:0 0 25px}
-.entry-body p:last-child{margin-bottom:0}
-.entry-body h2{font-size:clamp(31px,4.3vw,52px);margin-top:0}
-.entry-body ol{list-style:none;counter-reset:prompts;padding:0;margin:32px 0;border-top:1px solid var(--rule-dark)}
-.entry-body li{counter-increment:prompts;border-bottom:1px solid var(--rule);padding:21px 0 22px 55px;position:relative}
-.entry-body li:before{content:counter(prompts,upper-roman);font:italic 27px/1 Georgia,serif;color:var(--oxide);position:absolute;left:0;top:27px}
-.entry-aside{font:italic clamp(23px,3vw,34px)/1.45 Georgia,serif;color:var(--oxide);margin:15px 0 0;max-width:600px}
-.entry-small{font:13px/1.7 ui-sans-serif,system-ui,sans-serif;color:var(--muted)}
-.note-next{display:flex;justify-content:space-between;gap:25px;align-items:center;padding:50px 0 85px}
-.note-next p{font-size:18px;max-width:570px;margin:0}
-@media(max-width:700px){.note-hero,.entry{grid-template-columns:1fr;gap:13px}.note-hero{padding:53px 0 56px}.entry{padding:55px 0}.note-hero h1{font-size:clamp(58px,12vw,79px)}.note-next{flex-direction:column;align-items:flex-start;gap:20px}}
-@media(max-width:410px){.note-hero h1{font-size:clamp(51px,11.5vw,65px)}.entry-body{font-size:17px}.note-next{padding:44px 0 65px}}
 
 /* Correction ledger: a document, not a product feature. */
 .correct-hero{padding:80px 0 67px;border-bottom:1px solid var(--rule)}
 .correct-hero h1{font-size:clamp(58px,9.2vw,116px);max-width:920px;margin:24px 0;line-height:.98}
 .correct-hero h1 em{color:var(--oxide);font-weight:400}
 .correct-hero .hero-lead{max-width:760px}
-.correct-grid{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:clamp(24px,5vw,65px);margin:32px 0 0}
-.correct-aside{align-self:start;border-left:1px solid var(--rule-dark);padding-left:23px}
-.correct-aside h3{font:600 11px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--oxide);margin:0 0 13px}
-.correct-aside p{font-size:15px;line-height:1.68;color:var(--muted);margin:0 0 20px}
+.correct-grid{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,65px);margin:32px 0 0}
+.correct-grid > div{flex:2 1 26rem;min-width:0}
+.correct-aside{flex:1 1 16rem;min-width:0;align-self:start;border-left:1px solid var(--rule-dark);padding-left:23px}
+.correct-aside h3{font:600 .875rem/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--oxide);margin:0 0 13px}
+.correct-aside p{font-size:1rem;line-height:1.68;color:var(--muted);margin:0 0 20px}
 .entry{border-top:1px solid var(--rule-dark);padding:32px 0 34px}
 .entry:last-child{border-bottom:1px solid var(--rule-dark)}
 .entry-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.entry .ref{font:700 11px/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--oxide);letter-spacing:.14em}
-.entry .status{font:600 11px/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--muted);letter-spacing:.05em}
-.entry h3{font-size:clamp(25px,3.2vw,36px);font-weight:400;line-height:1.18;letter-spacing:-.028em;margin:0 0 14px}
-.entry p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:740px}
-.correction-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:24px 0 0;border-top:1px solid var(--rule)}
-.correction-summary p{font:14px/1.65 ui-sans-serif,system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
+.entry .ref{font:700 .875rem/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--oxide);letter-spacing:.14em}
+.entry .status{font:600 .875rem/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--muted);letter-spacing:.05em}
+.entry h3{font-size:clamp(1.5rem,3.2vw,2.25rem);font-weight:400;line-height:1.18;letter-spacing:-.028em;margin:0 0 14px}
+.entry p{font-size:1rem;line-height:1.72;margin:0 0 12px;max-width:740px}
+.correction-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:20px;padding:24px 0 0;border-top:1px solid var(--rule)}
+.correction-summary p{font:1rem/1.65 ui-sans-serif,system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
 .correction-summary strong{color:var(--ink)}
 .request{max-width:43rem;margin:2.5rem 0}
 .request h3{font:normal clamp(1.6rem,3vw,2.25rem)/1.15 Georgia,serif;margin:0 0 1rem;scroll-margin-top:1.5rem}
@@ -139,7 +120,7 @@ footer{border-top:1px solid var(--rule-dark);padding:28px 0 52px;display:flex;ju
 header{flex-wrap:wrap}
 .head-side{min-width:0;max-width:100%;flex-wrap:wrap}
 .nav{font-size:.875rem;flex-wrap:wrap;gap:.25rem 1rem}
-.nav a{display:inline-flex;align-items:center;min-height:2.75rem;white-space:nowrap}
+.nav a{display:inline-flex;align-items:center;min-height:2.75rem}
 @media(max-width:700px){.head-side{width:100%}}
 </style>
   <title>Agapomen’s correction record — When the work changes</title>
@@ -164,6 +145,7 @@ header{flex-wrap:wrap}
   <meta name="twitter:description" content="Agapomen’s public correction record: what we checked, what changed, and what remains unknown. Read the evidence and limits behind our revisions.">
   <meta name="twitter:image" content="https://agapomen.org/assets/agapomen-doorway.png?v=2">
   <meta name="twitter:image:alt" content="Agapomen’s terracotta and dark-brown A-shaped doorway on ivory.">
+  <link rel="stylesheet" href="reading-layout.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to the writing</a>
@@ -190,6 +172,11 @@ header{flex-wrap:wrap}
       <h2 id="entry-title">What has <span class="kicker">changed.</span></h2>
       <div class="correct-grid">
         <div>
+          <article class="entry" aria-labelledby="entry-four">
+            <div class="entry-head"><span class="ref">Record 004 · Reading this page</span></div>
+            <h3 id="entry-four">Our correction record was hard to read.</h3>
+            <p>In Chrome at a screen width of 768 pixels, an old layout rule left less than 14 pixels for each record heading. We removed the rule and made room for larger text across the site. You can also go straight from any of the five withdrawal notices to the <a href="#request-a-correction">private request instructions</a>.</p>
+          </article>
           <article class="entry" aria-labelledby="entry-three">
             <div class="entry-head"><span class="ref">Record 003 · Earlier writing</span></div>
             <h3 id="entry-three">We withdrew five short pieces.</h3>

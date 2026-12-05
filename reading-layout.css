@@ -1,0 +1,16 @@
+/* Keep text inside the reading area, including long addresses. */
+body { overflow-wrap: anywhere; }
+.skip, .wordmark, .brand, nav, .button, .primary { max-width: 100%; }
+.skip { max-width: calc(100% - 2rem); }
+.wordmark, .brand { flex-wrap: wrap; }
+.button, .primary { text-align: center; padding-inline: min(1.5rem, 6vw); }
+
+/* Leave room for words when a reader enlarges the default type. */
+@media (max-width: 660px) {
+  .shell:has(.header) { width: calc(100% - min(2.5rem, 10vw)); }
+  .shell:has(.masthead) { padding-inline: min(1.25rem, 5vw); }
+  .brand img, .wordmark img { width: min(2.5rem, 11vw); height: auto; }
+  .wordmark, .brand { font-size: min(1.4rem, 11vw); }
+  .sheet .wordmark { font-size: min(1.125rem, 9vw); }
+  article h1, .eyebrow + h1 { font-size: min(3.15rem, calc(8vw + 1.25rem)); }
+}
