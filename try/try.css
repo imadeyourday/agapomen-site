@@ -1,0 +1,71 @@
+.try-page {
+  padding-block: clamp(2.25rem, 5vw, 5rem);
+  overflow-wrap: anywhere;
+}
+.try-page [hidden] { display: none !important; }
+.try-intro { max-width: 44rem; margin-bottom: clamp(1.8rem, 4vw, 3.5rem); }
+.try-intro h1 { margin: 0 0 .7rem; }
+.try-intro .try-lead { max-width: 39rem; margin: 0; color: var(--muted, #61574d); font-size: 1.12rem; line-height: 1.55; }
+.intent-field {
+  min-width: 0; padding: 0; margin: 0 0 1.2rem; border: 0;
+}
+.intent-field legend, .field-hint, .privacy-line, .copy-status {
+  font-family: var(--sans, system-ui, sans-serif);
+}
+.intent-field legend { margin-bottom: .7rem; padding: 0; font-size: 1rem; font-weight: 650; }
+.intent-options, .result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.intent-options label { display: inline-flex; min-width: 0; max-width: 100%; position: relative; }
+.intent-options input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  z-index: 1; opacity: 0; cursor: pointer;
+}
+.intent-options span, .result-actions button, .field-tools button {
+  font: 600 .97rem/1.4 var(--sans, system-ui, sans-serif); cursor: pointer; overflow-wrap: anywhere;
+}
+.intent-options span {
+  display: inline-flex; align-items: center; min-height: 2.8rem; padding: .55rem 1rem;
+  border: 1px solid var(--line, #bfb3a1); color: var(--ink, #30291f); border-radius: 3rem;
+}
+.intent-options label:hover span { border-color: var(--rust, #85432d); }
+.intent-options input:checked + span { color: var(--paper, #f8f4ec); background: var(--ink, #30291f); border-color: var(--ink, #30291f); }
+.intent-options input:focus-visible + span, .try-page button:focus-visible, .try-page textarea:focus-visible, .try-page summary:focus-visible {
+  outline: 3px solid var(--rust, #85432d); outline-offset: 3px;
+}
+.builder-panels { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line, #d7cdbf); }
+.builder-input, .builder-result { min-width: 0; padding: clamp(1.4rem, 3vw, 2.5rem); }
+.builder-input { padding-left: 0; }
+.builder-result { background: var(--wash, #eee6da); border-left: 1px solid var(--line, #d7cdbf); }
+.panel-title { color: var(--ink, #30291f); display: block; margin: 0 0 .62rem; font: 400 clamp(1.55rem, 2.8vw, 2.3rem)/1.15 var(--serif, Georgia, serif); letter-spacing: -.03em; }
+.field-hint { margin: 0 0 .85rem; color: var(--muted, #61574d); }
+.try-page textarea {
+  display: block; box-sizing: border-box; width: 100%; min-height: 8rem; resize: vertical;
+  border: 1px solid var(--muted, #61574d); border-radius: .25rem;
+  background: var(--paper, #f8f4ec); color: var(--ink, #30291f);
+  padding: .8rem .9rem; font: 1rem/1.55 var(--sans, system-ui, sans-serif);
+}
+.field-tools button, .result-actions .select-prompt {
+  background: transparent; color: var(--rust, #85432d); border: 0; text-decoration: underline;
+  text-underline-offset: .22em; padding: .65rem 0; min-height: 2.75rem;
+}
+.privacy-line, .copy-status { font-size: .9rem; line-height: 1.5; margin: .4rem 0 0; color: var(--muted, #61574d); }
+.prompt-text { margin: 1rem 0 1.45rem; white-space: pre-wrap; line-height: 1.62; }
+.prompt-text.is-empty { color: var(--muted, #61574d); font-style: italic; }
+.result-actions { gap: .55rem 1rem; }
+.result-actions .button {
+  border: 1px solid var(--ink, #30291f); border-radius: 3rem; padding: .65rem 1.2rem;
+  background: var(--ink, #30291f); color: var(--paper, #f8f4ec); min-height: 2.8rem;
+}
+.result-actions button:disabled { opacity: .55; cursor: default; }
+.copy-status:empty { margin: 0; }
+.prompt-examples { max-width: 50rem; }
+.prompt-examples details { border-top: 1px solid var(--line, #d7cdbf); }
+.prompt-examples summary { padding: .8rem 0; cursor: pointer; color: var(--rust, #85432d); font-weight: 600; }
+.prompt-examples blockquote { margin: .2rem 0 1.25rem; padding-left: 1rem; border-left: 2px solid var(--line, #d7cdbf); }
+@media (max-width: 720px) {
+  .builder-panels { grid-template-columns: minmax(0, 1fr); }
+  .builder-input { padding-right: 0; }
+  .builder-result { border-left: 0; border-top: 1px solid var(--line, #d7cdbf); }
+}
+@media (forced-colors: active) {
+  .intent-options input:checked + span { outline: 2px solid Highlight; outline-offset: -3px; }
+}

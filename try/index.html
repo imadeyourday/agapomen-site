@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ef">
+  <title>Build a prompt | Agapomen</title>
+  <meta name="description" content="Build a prompt for a decision, a draft, or a claim you want to check. Edit a short example and copy the result into an AI assistant you choose.">
+  <link rel="canonical" href="https://agapomen.org/try/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build a prompt | Agapomen">
+  <meta property="og:description" content="Bring a decision, a draft, or a claim. Make a prompt you can use with an AI assistant you choose.">
+  <meta property="og:url" content="https://agapomen.org/try/">
+  <meta property="og:site_name" content="Agapomen">
+  <meta property="og:image" content="https://agapomen.org/assets/agapomen-doorway.png?v=2">
+  <meta property="og:image:alt" content="Agapomen’s terracotta doorway mark.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/agapomen-icon-48.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/agapomen.css">
+  <link rel="stylesheet" href="./try.css">
+  <script src="./builder.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Agapomen home"><img src="/assets/agapomen-mark-128.png?v=2" alt="" width="44" height="44">Agapomen</a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/mitra/">Meet Mitra</a><a href="/journal/">Living Journal</a><a href="https://bible.agapomen.org/#home">Living Bible</a><a href="/try/" class="nav-try" aria-current="page">Build a prompt</a></nav>
+    </div>
+  </header>
+<main class="wrap try-page" id="content">
+  <header class="try-intro">
+    <h1>Build a prompt.</h1>
+    <p class="try-lead">Choose a task, then make the example your own. Take the finished prompt to an AI assistant you choose.</p>
+  </header>
+  <section id="prompt-builder" hidden aria-label="Prompt builder">
+    <fieldset class="intent-field">
+      <legend>What would you like a hand with?</legend>
+      <div class="intent-options">
+        <label><input type="radio" name="intent" value="decision" checked><span>Make a decision</span></label>
+        <label><input type="radio" name="intent" value="draft"><span>Improve a draft</span></label>
+        <label><input type="radio" name="intent" value="claim"><span>Check a claim</span></label>
+      </div>
+    </fieldset>
+    <div class="builder-panels">
+      <div class="builder-input">
+        <label class="panel-title" id="input-label" for="source-text">Your decision</label>
+        <p class="field-hint" id="field-hint">Name your options and what matters most to you.</p>
+        <textarea id="source-text" rows="5" aria-describedby="field-hint privacy-line" autocomplete="off"></textarea>
+        <div class="field-tools"><button type="button" id="use-example">Restore example</button></div>
+        <p id="privacy-line" class="privacy-line">Your text stays on this page. You choose where to paste it.</p>
+      </div>
+      <section class="builder-result" aria-labelledby="output-title">
+        <h2 class="panel-title" id="output-title">Your prompt</h2>
+        <div id="prompt-text" class="prompt-text" tabindex="-1"></div>
+        <div class="result-actions">
+          <button type="button" class="button" id="copy-prompt">Copy prompt</button>
+          <button type="button" class="select-prompt" id="select-prompt">Select text</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </section>
+    </div>
+  </section>
+  <section class="prompt-examples" id="prompt-examples" aria-labelledby="examples-title">
+    <h2 class="panel-title" id="examples-title">Choose a starting prompt</h2>
+    <p>Open an example and copy its text into your AI assistant. Replace the first paragraph with your own decision, draft, or claim.</p>
+    <details data-intent="decision" open>
+      <summary>Make a decision</summary>
+      <blockquote>
+        <p data-example>I have two hours on Saturday. Should I fix up my old bike or borrow one for Sunday’s ride? I want to learn how to repair it, and I really want to make the ride.</p>
+        <p data-request>Which option would you choose, and why? Give me the strongest reason to go the other way. What one fact would change your recommendation?</p>
+      </blockquote>
+    </details>
+    <details data-intent="draft">
+      <summary>Improve a draft</summary>
+      <blockquote>
+        <p data-example>Our book swap is on Sunday. Bring a book if you have one. If you don’t have one that’s also fine. We still want you to come.</p>
+        <p data-request>Revise this draft for clarity while keeping my voice and the facts I gave you. Show me the revision, then point to the edit that helped most and explain why.</p>
+      </blockquote>
+    </details>
+    <details data-intent="claim">
+      <summary>Check a claim</summary>
+      <blockquote>
+        <p data-example>A flyer says that four in five people in our town commute by bike.</p>
+        <p data-request>What evidence would support this exact claim? Ask me for any identifying detail you need. If you can check the original source, link it and tell me what it measured. Say what you can verify and what remains open.</p>
+      </blockquote>
+    </details>
+  </section>
+</main>
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><span class="footer-title">Agapomen</span><p>Written and built through human–AI collaboration, with human responsibility for publication.</p></div>
+      <nav class="footer-links" aria-label="Site information"><a href="/free-reading.html">Reader guide</a><a href="/corrections.html">Corrections</a><a href="https://github.com/imadeyourday/agapomen-site">GitHub</a><a href="mailto:hello@agapomen.org">Contact</a> <a href="/corrections.html#request-a-correction">Request a correction or removal</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

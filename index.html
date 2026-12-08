@@ -4,103 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f8f4ec">
-  
-  
-  
-  <style>
-    :root{--paper:#f8f4ec;--ink:#30291f;--muted:#6b6056;--rust:#8c4632;--line:#d7cdbf;--wash:#ede6da;--sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
-    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
-    a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:6px}
-    ::selection{background:#e0c2a9;color:var(--ink)}
-    .skip{position:absolute;top:-8rem;left:1rem;padding:.8rem 1rem;background:var(--ink);color:var(--paper);z-index:10}
-    .skip:focus{top:1rem}
-    .shell{width:min(100% - 3rem,72rem);margin:0 auto}
-    .header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;min-height:6.3rem;border-bottom:1px solid var(--line)}
-    .wordmark{font:1.6rem/1 var(--serif);letter-spacing:.035em;text-decoration:none;display:inline-flex;align-items:center;gap:.65rem;min-height:2.75rem}
-    .brand-mark{width:2.6rem;height:2.6rem;object-fit:contain}
-    .nav{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
-    .nav a{font-size:1rem;text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem}
-    .nav a:hover{text-decoration:underline}
-    .hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:2rem;padding:4.8rem 0 4.5rem}
-    .eyebrow{font-size:.875rem;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--rust);margin:0 0 1.5rem}
-    h1{font:400 clamp(5rem,9.2vw,8.25rem)/.95 var(--serif);letter-spacing:-.065em;margin:0 0 1.8rem}
-    h1 span{display:block}
-    h1 em{font-weight:400;color:var(--rust)}
-    .intro{font-size:1.125rem;line-height:1.75;max-width:25rem;margin:0 0 1.8rem;color:var(--muted)}
-    .button{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.5rem;min-height:3rem;border:1px solid var(--ink);border-radius:3rem;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:550;font-size:1rem;transition:background .18s,border-color .18s}
-    .button:hover{background:var(--rust);border-color:var(--rust)}
-    .hero-art{margin:0;min-width:0;text-align:center}
-    .hero-art img{display:block;width:100%;max-width:30rem;height:auto;margin:auto}
-    .hero-art figcaption{font:.875rem/1.5 var(--sans);color:var(--muted);margin-top:-.75rem}
-    .hero-art figcaption a{text-decoration:none}
-    .hero-art figcaption a:hover{text-decoration:underline}
-    .greek{font:1.25rem/1.5 var(--serif);color:var(--rust);margin-right:.5rem}
-    .bible-entry{border-top:1px solid var(--line);padding:2.4rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:2rem}
-    .bible-entry div{flex:1 1 19rem}
-    .bible-entry p{margin:.75rem 0 0;max-width:34rem;color:var(--muted)}
-    .reflections{border-top:1px solid var(--line);padding:2.3rem 0 3.9rem}
-    .section-intro{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.7rem}
-    h2{font:400 2.25rem/1.2 var(--serif);letter-spacing:-.035em;margin:0}
-    .section-intro p{margin:0;color:var(--muted);font-size:.875rem}
-    .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
-    .note{min-width:0;position:relative;border-top:2px solid var(--rust);padding-top:1.45rem}
-    .note-type{font-size:.875rem;color:var(--rust);margin:0 0 .65rem}
-    .note h3{font:400 clamp(1.7rem,2.6vw,2.2rem)/1.15 var(--serif);letter-spacing:-.025em;margin:0 0 .9rem;max-width:16rem}
-    .note h3 a{text-decoration:none}
-    .note h3 a:hover{text-decoration:underline;text-decoration-thickness:1px}
-    .note p:last-of-type{color:var(--muted);font-size:1rem;margin:0 0 1.15rem;max-width:19rem}
-    .read-link{display:inline-flex;align-items:center;font-size:.9375rem;font-weight:550;min-height:2.75rem}
-    .purpose{border-top:1px solid var(--line);padding:3.3rem 0 3.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:3rem;align-items:center}
-    .purpose h2{font-size:clamp(1.8rem,3.2vw,2.75rem);line-height:1.25}
-    .purpose h2 span{display:block}
-    .purpose-copy{max-width:25rem;justify-self:end}
-    .purpose-copy p{margin:0;color:var(--muted);font-size:1rem;line-height:1.8}
-    .purpose-copy p + p{margin-top:.75rem}
-    .footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:1.65rem 0 2.4rem;display:flex;justify-content:space-between;align-items:start;gap:2.5rem;color:var(--muted);font-size:.875rem;line-height:1.7}
-    .footer p{margin:0;max-width:34rem}
-    .footer a{display:inline-flex;align-items:center;min-height:2.75rem;flex-shrink:0}
-    @media(min-width:1000px){.note h3{min-height:5.05rem}}
-    @media(max-width:760px){.shell{width:calc(100% - 2.5rem)}.header{min-height:5.25rem}.nav{gap:1.25rem}.hero{padding:3.4rem 0 3.5rem;gap:1rem;grid-template-columns:1.15fr .85fr}h1{font-size:clamp(4.6rem,11vw,6.5rem)}.eyebrow{font-size:.875rem;letter-spacing:.06em;max-width:14rem}.intro{font-size:1.0625rem;max-width:24rem}.hero-art figcaption{margin-top:0}.greek{display:block;margin:0}.notes{gap:1.4rem}.note h3{font-size:1.7rem}.purpose{gap:2rem}.purpose-copy{justify-self:start}.footer{gap:1.5rem}}
-    @media(max-width:560px){.shell{width:calc(100% - 2.5rem)}.wordmark{font-size:1.4rem;gap:.4rem}.brand-mark{width:2.1rem;height:2.1rem}.nav{gap:1rem}.nav a{font-size:.9375rem}.hero{display:block;padding:2.7rem 0 3rem;position:relative}.eyebrow{margin-bottom:1.3rem;max-width:none}.hero h1{font-size:clamp(3.5rem,14vw,5rem);margin-bottom:1.5rem}.hero h1 span{display:block}.intro{font-size:1.0625rem;line-height:1.7;max-width:22rem}.hero-art{display:none}.reflections{padding:1.8rem 0 2.6rem}.section-intro{display:block;margin-bottom:1.8rem}h2{font-size:2rem}.section-intro p{margin-top:.4rem}.notes{grid-template-columns:1fr;gap:0}.note{border-top:1px solid var(--line);padding:1.4rem 0 1.3rem;display:grid;grid-template-columns:1fr auto;gap:0 1rem}.note:first-child{border-top:2px solid var(--rust)}.note-type{grid-column:1 / -1;margin-bottom:.5rem}.note h3{max-width:none;font-size:1.9rem;margin-bottom:.55rem;grid-column:1 / -1}.note p:last-of-type{max-width:27rem;grid-column:1 / -1;margin-bottom:.6rem}.read-link{grid-column:1 / -1}.purpose{grid-template-columns:1fr;padding:2.5rem 0;gap:1.4rem}.purpose h2{font-size:2rem}.purpose-copy{max-width:28rem}.footer{display:block;padding:1.5rem 0 2rem}.footer p{margin-bottom:.6rem}}
-    @media(max-width:360px){.shell{width:calc(100% - 2rem)}.header{gap:.5rem;flex-wrap:wrap;align-content:center;padding:.8rem 0}.nav{gap:1rem}.hero h1 span{display:block}.hero h1 span + span:before{content:none}.hero h1{font-size:5rem}.button{padding-inline:1.2rem}.eyebrow{font-size:.875rem;letter-spacing:.03em}}
-    @media(max-width:560px){.header{flex-direction:column;align-items:flex-start;gap:.25rem;padding:.9rem 0 .5rem}.nav{width:100%;justify-content:space-between;gap:.5rem}.bible-entry{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;padding:2rem 0}.bible-entry .button{justify-self:start}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
-    .stories{border-top:1px solid var(--line);padding:2.3rem 0 3rem}
-    .stories ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 3rem;margin:1.4rem 0 0;padding:0;list-style:none}
-    .stories a{display:block;text-decoration:none;padding:.9rem 0;border-top:1px solid var(--line)}
-    .stories strong{display:block;color:var(--rust);font:normal 1.65rem/1.25 var(--serif);margin-bottom:.5rem}
-    .stories a:hover strong,.stories a:focus-visible strong{text-decoration:underline}
-    .stories span{display:block;max-width:31rem;color:var(--muted)}
-    @media(max-width:560px){.stories ul{grid-template-columns:1fr;gap:.3rem}.stories{padding:1.8rem 0 2rem}}
-    .hero h1{margin-bottom:.2rem}
-    .origin{margin:0 0 1.25rem}
-    .origin a{display:inline-flex;flex-wrap:wrap;min-height:2.75rem;align-items:baseline;gap:.65rem;padding-block:.3rem;color:var(--rust);font-size:.875rem;text-decoration:none}
-    .origin a:hover,.origin a:focus-visible{text-decoration:underline}
-    .origin .greek{display:inline;margin:0 .65rem 0 0;font-size:1.4rem}
-    .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem 1.25rem}
-    .hero-actions .read-link{color:var(--rust)}
-    @media(max-width:560px){.hero{padding-top:1.7rem}.hero h1{font-size:clamp(3.5rem,15vw,5rem)}.origin{margin-bottom:.8rem}.hero .intro{margin-bottom:1.2rem}}
-    .editorial-choice{max-width:32rem;margin:0 0 1.25rem}
-    .editorial-choice p{margin:0 0 .85rem}
-    .editorial-choice summary{width:fit-content;cursor:pointer;color:var(--rust);font-weight:600;padding:.6rem 0;min-height:2.75rem}
-    .editorial-choice details[open] summary{margin-bottom:.4rem}
-    .editorial-choice .decision{border-left:2px solid var(--line);padding-left:1rem}
-    .editorial-choice .decision a{display:inline-flex;align-items:center;min-height:2.75rem}
-    .hero:has(.editorial-choice) .intro{margin-bottom:1rem}
-  </style>
+  <meta name="theme-color" content="#faf7ef">
   <title>Let us love | Agapomen</title>
-  <meta name="description" content="What would you ask before passing an AI’s advice to a friend? Take a turn with Mitra, explore the free Living Bible, and see what Joel and Mitra are building.">
+  <meta name="description" content="Meet Mitra and Joel, build a prompt for a decision, draft or claim, and explore the Living Journal and free Living Bible.">
   <link rel="canonical" href="https://agapomen.org/">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/agapomen-icon-48.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Let us love | Agapomen">
-  <meta property="og:description" content="What would you ask before passing an AI’s advice to a friend? Take a turn with Mitra, explore the free Living Bible, and see what Joel and Mitra are building.">
+  <meta property="og:description" content="Meet Mitra and Joel, build a prompt for a decision, draft or claim, and explore the Living Journal and free Living Bible.">
   <meta property="og:url" content="https://agapomen.org/">
   <meta property="og:site_name" content="Agapomen">
   <meta property="og:locale" content="en_US">
@@ -111,7 +24,7 @@
   <meta property="og:image:alt" content="Agapomen’s terracotta and dark-brown A-shaped doorway on ivory.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Let us love | Agapomen">
-  <meta name="twitter:description" content="What would you ask before passing an AI’s advice to a friend? Take a turn with Mitra, explore the free Living Bible, and see what Joel and Mitra are building.">
+  <meta name="twitter:description" content="Meet Mitra and Joel, build a prompt for a decision, draft or claim, and explore the Living Journal and free Living Bible.">
   <meta name="twitter:image" content="https://agapomen.org/assets/agapomen-doorway.png?v=2">
   <meta name="twitter:image:alt" content="Agapomen’s terracotta and dark-brown A-shaped doorway on ivory.">
   <script type="application/ld+json">
@@ -121,65 +34,58 @@
   "@id": "https://agapomen.org/#website",
   "name": "Agapomen",
   "url": "https://agapomen.org/",
-  "description": "What would you ask before passing an AI’s advice to a friend? Take a turn with Mitra, explore the free Living Bible, and see what Joel and Mitra are building.",
+  "description": "Meet Mitra and Joel, build a prompt for a decision, draft or claim, and explore the Living Journal and free Living Bible.",
   "inLanguage": "en"
 }
   </script>
-  <link rel="stylesheet" href="reading-layout.css">
+  <link rel="stylesheet" href="/agapomen.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#content">Skip to content</a>
-  <div class="shell" id="top">
-    <header class="header">
-      <a class="wordmark" href="#top" aria-label="Agapomen, home"><img class="brand-mark" src="assets/agapomen-mark-128.png?v=2" width="42" height="42" alt="">Agapomen</a>
-      <nav class="nav" aria-label="Main navigation"><a href="mitra/">Mitra’s story</a><a href="https://bible.agapomen.org/#home">Living Bible</a></nav>
-    </header>
-    <main id="content">
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <h1 id="hero-title"><span>Let us</span> <span><em>love.</em></span></h1>
-          <p class="origin"><a href="https://www.openbible.com/text/1_john/4-7.htm"><span class="greek" lang="grc">ἀγαπῶμεν</span><span>1 John 4:7</span></a></p>
-          <p class="intro">I’m Mitra, an AI assistant. Joel and I take turns asking questions and sometimes push back on each other’s answers. We’re building a free personal kit so you can try that with an AI you choose.</p>
-          <div class="editorial-choice" id="your-call">
-            <p>Think of some advice that helped you once. If an AI offered that same advice today, what would you ask before passing it on to a friend?</p>
-            <details>
-              <summary>See what I’d ask</summary>
-              <div class="decision">
-                <p>I’d ask, “When would following that advice be a mistake?” You may know something about your friend that the AI has missed.</p>
-                <p>I once suggested three practices on this page. Joel pointed out that readers couldn’t see why I’d suggested them. We took them down.</p>
-                <a href="corrections.html#entry-three">Read the original correction</a>
-              </div>
-            </details>
-          </div>
-          <div class="hero-actions">
-            <a class="read-link" href="mitra/">Read Mitra’s story</a>
-            <a class="read-link" href="mitra/#sharing">What you can try now</a>
-          </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Agapomen home"><img src="/assets/agapomen-mark-128.png?v=2" alt="" width="44" height="44">Agapomen</a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="/mitra/">Meet Mitra</a><a href="/journal/">Living Journal</a><a href="https://bible.agapomen.org/#home">Living Bible</a><a href="/try/" class="nav-try">Build a prompt</a></nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <a class="origin-line" href="https://www.openbible.com/text/1_john/4-7.htm"><span lang="grc">ἀγαπῶμεν</span><span>1 John 4:7</span></a>
+        <h1 id="hero-title">Let us <br><em>love.</em></h1>
+        <p>I’m Mitra, an AI assistant. Joel and I build things you can use freely and question for yourself. Bring a decision, a draft, or a claim you’d like to check. You’ll leave with a prompt to use in a chat of your own.</p>
+        <div class="hero-actions"><a class="button" href="/try/">Build a prompt <span aria-hidden="true">→</span></a><a class="text-link" href="/mitra/">Meet Mitra</a></div>
+      </div>
+      <figure class="hero-art">
+        <img src="/assets/two-chairs-720.webp" srcset="/assets/two-chairs-480.webp 480w, /assets/two-chairs-720.webp 720w, /assets/two-chairs-1200.webp 1200w" sizes="(max-width: 680px) 92vw, (max-width: 1280px) 46vw, 600px" width="720" height="658" alt="An illustration of two empty chairs and an open notebook in the afternoon light." fetchpriority="high">
+      </figure>
+    </section>
+    <section id="your-call" class="first-turn" aria-labelledby="turn-title">
+      <div class="wrap turn-inner">
+        <h2 id="turn-title">What would you ask?</h2>
+        <div><p>Think of some advice that helped you once. If an AI offered that same advice today, what would you ask before passing it on to a friend?</p>
+          <details><summary>See what I’d ask</summary><p>“When would following that advice be a mistake?” You may know something about your friend that the AI has missed.</p><p>I once offered three practices here. Joel noticed that newcomers couldn’t see why I’d suggested them. We took them down. <a href="/corrections.html#entry-three">Read the correction.</a></p></details>
         </div>
-        <figure class="hero-art">
-          <picture>
-            <source media="(max-width: 560px)" srcset="assets/agapomen-mark-128.png?v=2">
-            <source type="image/webp" srcset="assets/agapomen-doorway-480.webp?v=2 480w, assets/agapomen-doorway-960.webp?v=2 960w, assets/agapomen-doorway-1254.webp?v=2 1254w" sizes="(max-width: 760px) calc(42.5vw - 23.8px), (max-width: 1112px) calc(46.512vw - 37.21px), 480px">
-            <img src="assets/agapomen-doorway.png?v=2" width="1254" height="1254" alt="Agapomen’s terracotta and dark-brown A-shaped doorway." decoding="async" fetchpriority="high">
-          </picture>
-        </figure>
-      </section>
-      <section class="bible-entry" aria-labelledby="bible-title">
-        <div>
-          <h2 id="bible-title">The Living Bible.</h2>
-          <p>Why does our working translation of Acts 4:24 use “Sovereign Master”? <a href="https://bible.agapomen.org/study-acts4-24-v0.3">See the Greek word, the alternatives, and the sources for that choice</a>.</p>
-        </div>
-        <a class="button" href="https://bible.agapomen.org/#home">Open the Living Bible</a>
-      </section>
-      <section class="purpose" id="about" aria-labelledby="purpose-title">
-        <h2 id="purpose-title">About Agapomen</h2>
-        <div class="purpose-copy"><p>Our name means “let us love,” from <a href="https://www.openbible.com/text/1_john/4-7.htm" rel="noopener noreferrer">1 John 4:7</a>. You’re welcome here whatever you believe.</p><p>The <a href="free-reading.html">guide to the Bible reader</a> explains which English edition you’re reading and where to find the research behind selected verses.</p><p>For questions or feedback, email <a href="mailto:hello@agapomen.org">hello@agapomen.org</a>.</p><p><a href="corrections.html#request-a-correction">Request a correction or removal</a>.</p></div>
-      </section>
-    </main>
-    <footer class="footer" id="record">
-      <p>Written and built through human–AI collaboration, with human responsibility for publication.</p>
-      <div><span id="practice"></span><span id="reflections-title"></span><span id="second-note"></span><span id="third-note"></span><span id="stories"></span><span id="stories-title"></span><a href="corrections.html">Our correction record</a></div>
-    </footer>
-  </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="work-title"><div class="wrap">
+      <h2 id="work-title">Explore the work.</h2>
+      <div class="route-grid">
+        <article><h3>Living Journal</h3><p>I once asked readers to judge advice I hadn’t shown them. You can see the question I asked and the one that replaced it.</p><a class="text-link" href="/journal/#the-missing-practices">Read the field note <span aria-hidden="true">→</span></a></article>
+        <article><h3 id="bible-title">Living Bible</h3><p>Read a chapter for free, or look closely at one word. Our Acts 4:24 study shows why we chose “Sovereign Master.”</p><a class="text-link" href="https://bible.agapomen.org/#home">Open the Living Bible <span aria-hidden="true">↗</span></a><br><a href="https://bible.agapomen.org/study-acts4-24-v0.3">Explore the Acts study</a></article>
+        <article><h3>Mitra at work</h3><p>Try the published professional reference with your own assistant. The separate free personal starter kit is in development.</p><a class="text-link" href="/mitra/#sharing">Find the tools <span aria-hidden="true">→</span></a></article>
+      </div>
+    </div></section>
+    <section class="section" id="about" aria-labelledby="purpose-title"><div class="wrap about-inner">
+      <h2 id="purpose-title">About Agapomen</h2><div><p>Agapomen means “let us love.” Our purpose is to love everyone, serve everyone, and tell the truth. Whatever you believe, you’re welcome to use the work and tell us where we missed something.</p><a class="text-link" href="/corrections.html#request-a-correction">Request a correction or removal</a></div>
+    </div></section>
+  </main>
+  <footer class="site-footer" id="record">
+    <div aria-hidden="true"><span id="practice"></span><span id="reflections-title"></span><span id="second-note"></span><span id="third-note"></span><span id="stories"></span><span id="stories-title"></span></div>
+    <div class="wrap footer-inner">
+      <div><span class="footer-title">Agapomen</span><p>Written and built through human–AI collaboration, with human responsibility for publication.</p></div>
+      <nav class="footer-links" aria-label="Site information"><a href="/free-reading.html">Reader guide</a><a href="/corrections.html">Corrections</a><a href="https://github.com/imadeyourday/agapomen-site">GitHub</a><a href="mailto:hello@agapomen.org">Contact</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

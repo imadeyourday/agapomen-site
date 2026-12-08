@@ -14,6 +14,7 @@ WIDTHS = (320, 390, 561, 701, 761, 768, 901, 1024, 1440)
 # These pages promise a direct route. Other pages still receive layout checks.
 REQUEST_PAGES = (
     "index.html", "mitra/index.html", "corrections.html", "free-reading.html",
+    "try/index.html", "journal/index.html",
     "i-picked-jupiter.html", "five-minutes-in.html",
     "note-001.html", "note-002.html", "note-003.html",
 )
@@ -62,6 +63,45 @@ CHECK = r"""async ({scale, spacing}) => {
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def check_prompt_builder(page, origin):
+    page.goto(origin + "try/")
+    source = page.locator("#source-text")
+    output = page.locator("#prompt-text")
+    copy = page.get_by_role("button", name="Copy prompt")
+    decision = "Repair my bike on Saturday or borrow one for the ride?"
+    source.fill(decision)
+    decision_prompt = output.inner_text()
+    assert decision_prompt.startswith(decision + "\n\n") and decision_prompt != decision
+
+    page.get_by_role("radio", name="Improve a draft").check()
+    source.fill("Book swap on Sunday.")
+    assert output.inner_text().startswith("Book swap on Sunday.\n\n")
+    assert output.inner_text().split("\n\n", 1)[1] != decision_prompt.split("\n\n", 1)[1]
+    page.get_by_role("radio", name="Check a claim").check()
+    claim_example = source.input_value()
+    source.fill("")
+    assert copy.is_disabled()
+    page.get_by_role("button", name="Restore example").click()
+    assert claim_example and source.input_value() == claim_example
+    page.get_by_role("radio", name="Make a decision").check()
+    assert source.input_value() == decision and output.inner_text() == decision_prompt
+
+    # Intercept writes to avoid depending on the CI host's clipboard permissions.
+    page.evaluate("""Object.defineProperty(navigator, 'clipboard', { value: {
+        writeText: async text => {
+            if (window.clipboardDenied) throw Error('denied');
+            window.copiedPrompt = text;
+        }
+    } })""")
+    copy.click()
+    assert page.evaluate("window.copiedPrompt") == decision_prompt
+    page.evaluate("window.clipboardDenied = true")
+    copy.click()
+    page.wait_for_function("getSelection().toString() === window.copiedPrompt")
+    assert page.locator("#copy-status").inner_text()
+    print("Prompt editing, intent switching, restore, copy and denied-clipboard fallback passed")
 
 
 def main():
@@ -130,6 +170,7 @@ def main():
             assert address.get_attribute("href") == "mailto:hello@agapomen.org", path
             assert address.inner_text().strip() == "hello@agapomen.org", path
         print(f"{len(REQUEST_PAGES)} keyboard routes to the private email address passed")
+        check_prompt_builder(page, origin)
         browser.close()
         server.shutdown()
     print(f"{len(files)} pages, {total} cases, {failed} failures")
