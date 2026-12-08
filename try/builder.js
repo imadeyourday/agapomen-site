@@ -19,6 +19,7 @@
     const intent = intents[sample.dataset.intent];
     intent.example = sample.querySelector('[data-example]').textContent.trim();
     intent.request = sample.querySelector('[data-request]').textContent.trim();
+    intent.exampleHint = sample.querySelector('[data-example-hint]')?.textContent.trim() || intent.hint;
     intent.text = intent.example;
   }
 
@@ -27,6 +28,7 @@
   function renderPrompt() {
     const text = input.value.trim();
     current.text = input.value;
+    hint.textContent = text === current.example ? current.exampleHint : current.hint;
     output.textContent = text ? text + '\n\n' + current.request : 'Add your text to see your prompt.';
     output.classList.toggle('is-empty', !text);
     copy.disabled = !text;
@@ -37,7 +39,6 @@
   function showIntent(choice) {
     current = intents[choice];
     label.textContent = current.label;
-    hint.textContent = current.hint;
     input.value = current.text;
     renderPrompt();
   }

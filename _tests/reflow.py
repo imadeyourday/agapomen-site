@@ -15,6 +15,7 @@ WIDTHS = (320, 390, 561, 701, 761, 768, 901, 1024, 1440)
 REQUEST_PAGES = (
     "index.html", "mitra/index.html", "corrections.html", "free-reading.html",
     "try/index.html", "journal/index.html",
+    "readings/the-last-shot/index.html", "readings/the-returned-book/index.html",
     "i-picked-jupiter.html", "five-minutes-in.html",
     "note-001.html", "note-002.html", "note-003.html",
 )
@@ -76,7 +77,11 @@ def check_prompt_builder(page, origin):
     assert decision_prompt.startswith(decision + "\n\n") and decision_prompt != decision
 
     page.get_by_role("radio", name="Improve a draft").check()
+    draft_hint = page.locator("#field-hint")
+    example_hint = page.locator('[data-intent="draft"] [data-example-hint]').text_content()
+    assert draft_hint.inner_text() == example_hint
     source.fill("Book swap on Sunday.")
+    assert draft_hint.inner_text() != example_hint and example_hint not in output.inner_text()
     assert output.inner_text().startswith("Book swap on Sunday.\n\n")
     assert output.inner_text().split("\n\n", 1)[1] != decision_prompt.split("\n\n", 1)[1]
     page.get_by_role("radio", name="Check a claim").check()
