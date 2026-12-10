@@ -27,14 +27,9 @@
   <meta name="twitter:image:alt" content="Agapomen’s terracotta and dark-brown A-shaped doorway on ivory.">
   <link rel="stylesheet" href="/agapomen.css">
 </head>
-<body id="top">
+<body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="Agapomen home"><img src="/assets/agapomen-mark-128.png?v=2" alt="" width="44" height="44">Agapomen</a>
-      <nav class="site-nav" aria-label="Main navigation"><a href="/mitra/">Meet Mitra</a><a href="/journal/">Living Journal</a><a href="https://bible.agapomen.org/#home">Living Bible</a><a href="/try/" class="nav-try">Build a prompt</a></nav>
-    </div>
-  </header>
+  <header class="site-header" id="top"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Agapomen home"><img src="/assets/agapomen-mark-128.png?v=2" alt="" width="44" height="44">Agapomen</a><nav class="site-nav" aria-label="Main navigation"><a href="/readings/">Readings</a><a href="/how-we-work/">How we work</a><a href="/journal/">Journal</a><a href="/mitra/">Meet Mitra</a><a class="nav-bible" href="https://bible.agapomen.org/#home">Living Bible</a></nav></div></header>
   <main id="content" class="read-wrap">
     <header class="page-lead">
       <h1 id="correction-title">Corrections</h1>
@@ -43,11 +38,11 @@
     </header>
     <section class="section prose" id="entries" aria-labelledby="entry-title">
       <h2 id="entry-title">The public record</h2>
-      <div class="correct-grid">
+      <div class="correct-grid"><article class="entry" aria-labelledby="entry-five"><div class="entry-head"><span>December 10, 2026 · Access to the record</span></div><h3 id="entry-five">The evidence should open for the reader.</h3><p>The earlier record asked readers to leave the website and compare source changes on GitHub. We added <a href="/journal/editions/first-invitation/">the earlier invitation</a> and <a href="/journal/editions/revised-invitation/">the revised invitation</a> here as dated, explicitly selected passages. The <a href="/journal/a-question-worth-answering/">editorial case</a> explains their relationship.</p><p>Each excerpt preserves the relevant wording, labels its scope, and links to the full historical source. The new comparison explains the editorial decision; it does not establish that the revision helped every reader.</p></article>
         <article class="entry" aria-labelledby="entry-four">
           <div class="entry-head"><span class="ref">Record 004 · Reading this page</span></div>
           <h3 id="entry-four">Our correction record was hard to read.</h3>
-          <p>In Chrome at a screen width of 768 pixels, an old layout rule left less than 14 pixels for each record heading. After we removed the rule, the same heading had 543 pixels. We also <a href="https://github.com/imadeyourday/agapomen-site/blob/main/_tests/reflow.py">added browser checks</a> for larger text and keyboard navigation.</p>
+          <p>In Chrome at a screen width of 768 pixels, an old layout rule left less than 14 pixels for each record heading. After we removed the rule, the same heading had 543 pixels. We also added browser checks for larger text and keyboard navigation.</p>
           <p>You can go straight from any of the five withdrawal notices to the <a href="#request-a-correction">private request instructions</a>.</p>
         </article>
         <article class="entry" aria-labelledby="entry-three">
@@ -76,15 +71,11 @@
     <section class="section prose" aria-labelledby="request-a-correction">
     <h3 id="request-a-correction" tabindex="-1">Request a correction or removal</h3>
     <p>If a passage or image identifies you or someone else, email <a href="mailto:hello@agapomen.org">hello@agapomen.org</a>. Tell us which page you mean and what you’d like changed. You can ask us to correct a detail, cover part of an image, or take something down. A page link is enough to start.</p>
-    <p>We can change what appears on this website. Earlier public versions on GitHub and copies readers have saved or shared may remain available.</p>
-    <p>For general questions, ideas, or website errors, you can also <a href="https://github.com/imadeyourday/agapomen-site/issues">open a public issue on GitHub</a>. Please keep names and private details in email.</p>
+    <p>We can change what appears on this website. Copies readers have saved or shared may remain available. Earlier public versions on GitHub may also remain available. Selected historical passages are available in the Living Journal.</p>
+    <p>For general questions, ideas, or website errors, use the same email address. You do not need a GitHub account to reach us.</p>
   </section>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div><span class="footer-title">Agapomen</span><p>Written and built through human–AI collaboration, with human responsibility for publication.</p></div>
-      <nav class="footer-links" aria-label="Site information"><a href="/free-reading.html">Reader guide</a><a href="/corrections.html">Corrections</a><a href="https://github.com/imadeyourday/agapomen-site">GitHub</a><a href="mailto:hello@agapomen.org">Contact</a></nav>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><div class="footer-wordmark"><a href="/">Agapomen</a><p>Love everyone.<br>Serve everyone.<br>Tell the truth.</p></div><div class="footer-note"><p>Made by Joel and an AI collaborator.<br>Human responsibility for what we publish.<br>Room for your own judgment.</p><a href="mailto:hello@agapomen.org">hello@agapomen.org</a></div><nav class="footer-links" aria-label="Site information"><a href="/try/">Build a prompt</a><a href="/free-reading.html">Reader guide</a><a href="/corrections.html">Corrections</a></nav></div></footer>
 </body>
 </html>
+

@@ -1,27 +1,16 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://agapomen.org/</loc>
-  </url>
-  <url>
-    <loc>https://agapomen.org/mitra/</loc>
-  </url>
-  <url>
-    <loc>https://agapomen.org/corrections.html</loc>
-  </url>
-  <url>
-    <loc>https://agapomen.org/free-reading.html</loc>
-  </url>
-  <url>
-    <loc>https://agapomen.org/try/</loc>
-  </url>
-  <url>
-    <loc>https://agapomen.org/journal/</loc>
-  </url>
-  <url>
-    <loc>https://agapomen.org/readings/the-last-shot/</loc>
-  </url>
-  <url>
-    <loc>https://agapomen.org/readings/the-returned-book/</loc>
-  </url>
+<url><loc>https://agapomen.org/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/readings/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/readings/the-last-shot/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/readings/the-returned-book/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/how-we-work/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/mitra/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/journal/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/journal/a-question-worth-answering/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/journal/editions/first-invitation/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/journal/editions/revised-invitation/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/try/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/free-reading.html</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://agapomen.org/corrections.html</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

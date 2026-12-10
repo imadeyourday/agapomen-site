@@ -14,7 +14,10 @@ WIDTHS = (320, 390, 561, 701, 761, 768, 901, 1024, 1440)
 # These pages promise a direct route. Other pages still receive layout checks.
 REQUEST_PAGES = (
     "index.html", "mitra/index.html", "corrections.html", "free-reading.html",
-    "try/index.html", "journal/index.html",
+    "try/index.html", "journal/index.html", "readings/index.html",
+    "how-we-work/index.html", "journal/a-question-worth-answering/index.html",
+    "journal/editions/first-invitation/index.html",
+    "journal/editions/revised-invitation/index.html",
     "readings/the-last-shot/index.html", "readings/the-returned-book/index.html",
     "i-picked-jupiter.html", "five-minutes-in.html",
     "note-001.html", "note-002.html", "note-003.html",
@@ -184,3 +187,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
