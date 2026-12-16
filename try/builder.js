@@ -28,6 +28,7 @@
   function renderPrompt() {
     const text = input.value.trim();
     current.text = input.value;
+    restore.textContent = current.beforeRestore === undefined ? 'Restore example' : 'Undo restore';
     hint.textContent = text === current.example ? current.exampleHint : current.hint;
     output.textContent = text ? text + '\n\n' + current.request : 'Add your text to see your prompt.';
     output.classList.toggle('is-empty', !text);
@@ -60,10 +61,25 @@
   for (const radio of builder.querySelectorAll('input[name="intent"]')) {
     radio.addEventListener('change', () => showIntent(radio.value));
   }
-  input.addEventListener('input', renderPrompt);
-  restore.addEventListener('click', () => {
-    input.value = current.example;
+  input.addEventListener('input', () => {
+    // A new edit supersedes the one-step restore. Drafts stay per task, in memory.
+    delete current.beforeRestore;
     renderPrompt();
+  });
+  restore.addEventListener('click', () => {
+    const undoing = current.beforeRestore !== undefined;
+    if (undoing) {
+      input.value = current.beforeRestore;
+      delete current.beforeRestore;
+    } else if (input.value !== current.example) {
+      current.beforeRestore = input.value;
+      input.value = current.example;
+    } else {
+      input.focus();
+      return;
+    }
+    renderPrompt();
+    status.textContent = undoing ? 'Your text is back.' : 'Example restored. Choose Undo restore to get your text back before editing.';
     input.focus();
   });
   select.addEventListener('click', selectText);

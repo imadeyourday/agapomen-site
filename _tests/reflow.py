@@ -11,18 +11,7 @@ from playwright.sync_api import sync_playwright
 
 WIDTHS = (320, 390, 561, 701, 761, 768, 901, 1024, 1440)
 
-# These pages promise a direct route. Other pages still receive layout checks.
-REQUEST_PAGES = (
-    "index.html", "mitra/index.html", "corrections.html", "free-reading.html",
-    "try/index.html", "journal/index.html", "readings/index.html",
-    "how-we-work/index.html", "journal/a-question-worth-answering/index.html",
-    "journal/editions/first-invitation/index.html",
-    "journal/editions/revised-invitation/index.html",
-    "readings/the-last-shot/index.html", "readings/the-returned-book/index.html",
-    "i-picked-jupiter.html", "five-minutes-in.html",
-    "note-001.html", "note-002.html", "note-003.html",
-)
-
+# Check every public HTML page, including legacy notices.
 # Measure text fragments, too. Clipping overflow can hide a scrollbar and lose text.
 CHECK = r"""async ({scale, spacing}) => {
     const root = document.documentElement;
@@ -112,6 +101,72 @@ def check_prompt_builder(page, origin):
     print("Prompt editing, intent switching, restore, copy and denied-clipboard fallback passed")
 
 
+def check_reading_routes(page, origin):
+    bible = "https://bible.agapomen.org/"
+    james = "/readings/is-religion-itself-the-problem/"
+    john = "/readings/the-breakfast-was-already-cooking/"
+    journal = "/journal/when-a-beautiful-sentence-leaves-something-out/"
+    inquiry = "/readings/surrender-and-responsibility/"
+
+    def follow(path, scope="main"):
+        link = page.locator(f'{scope} a[href="{path}"]').first
+        link.click()
+        page.wait_for_url(origin + path.lstrip("/"))
+
+    def destination(path):
+        assert page.locator(f'main a[href="{bible + path}"]').first.is_visible(), path
+
+    for width in (320, 390, 1024):
+        page.set_viewport_size({"width": width, "height": 850})
+        page.goto(origin)
+        destination("#home")
+        assert page.locator("main img").evaluate("img => img.naturalWidth > 0")
+        follow("/words/", ".site-nav")
+        destination("study-acts4-24-v0.3")
+        follow(james)
+        destination("read/james/1#verse-27")
+        destination("study-james1-26-v0.2#from=27")
+        page.go_back()
+        assert page.url == origin + "words/"
+        follow("/about/#origin")
+        destination("read/1-john/4#verse-7")
+        follow("/readings/", ".site-nav")
+        assert page.locator('.site-nav [aria-current="page"]').inner_text() == "Read"
+        follow(john)
+        destination("read/john/21")
+        follow(journal)
+        follow(john)
+        follow("/journal/", ".site-nav")
+        follow(journal)
+        follow("/readings/", ".site-nav")
+        follow(inquiry)
+        destination("read/matthew/6")
+    print("Word, chapter, reading, Journal and return routes passed at 320, 390 and 1024px")
+
+
+def check_draft_undo(page):
+    choices = page.locator('input[name="intent"]')
+    source = page.locator("#source-text")
+    restore = page.locator("#use-example")
+    for n in range(3):
+        choices.nth(n).check()
+        text = f"  A thought {n} — ἀγαπῶμεν\nAnother line.  "
+        source.fill(text)
+        restore.click()
+        assert source.input_value() != text
+        choices.nth((n + 1) % 3).check()
+        assert source.input_value() != text
+        choices.nth(n).check()
+        assert restore.inner_text() == "Undo restore"
+        restore.click()
+        assert source.input_value() == text
+        assert source.evaluate("e => document.activeElement === e")
+        restore.click()
+        source.fill("A later edit")
+        assert restore.inner_text() == "Restore example"
+    print("Three independent drafts survived restore, task switching and undo")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="public site root")
@@ -138,6 +193,12 @@ def main():
             response = page.goto(origin + quote(path))
             if not response.ok:
                 raise RuntimeError(f"{path} returned HTTP {response.status}")
+            menu = page.locator(".site-nav a")
+            assert menu.all_text_contents() == ["Living Bible", "Words", "Read", "Journal", "About"], path
+            assert menu.evaluate_all("links => links.map(a => a.getAttribute('href'))") == [
+                "https://bible.agapomen.org/#home", "/words/", "/readings/", "/journal/", "/about/"
+            ], path
+            assert page.locator("h1").count() == 1, path
             for width in WIDTHS:
                 page.set_viewport_size({"width": width, "height": 900})
                 for spacing in ([False, True] if args.spacing else [False]):
@@ -158,7 +219,7 @@ def main():
 
         # Follow the real keyboard route. Stop at the mail link without opening email.
         page.set_viewport_size({"width": 320, "height": 800})
-        for path in REQUEST_PAGES:
+        for path in files:
             page.goto(origin + quote(path))
             page.add_style_tag(content=":root { font-size: 200% !important }")
             request = page.get_by_role("link", name="Request a correction or removal", exact=True)
@@ -177,8 +238,10 @@ def main():
             address = page.locator(":focus")
             assert address.get_attribute("href") == "mailto:hello@agapomen.org", path
             assert address.inner_text().strip() == "hello@agapomen.org", path
-        print(f"{len(REQUEST_PAGES)} keyboard routes to the private email address passed")
+        print(f"{len(files)} keyboard routes to the private email address passed")
         check_prompt_builder(page, origin)
+        check_draft_undo(page)
+        check_reading_routes(page, origin)
         browser.close()
         server.shutdown()
     print(f"{len(files)} pages, {total} cases, {failed} failures")
