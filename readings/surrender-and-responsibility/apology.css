@@ -1,0 +1,23 @@
+#apology { scroll-margin-top: .6rem; padding: clamp(1rem, 4vw, 2.2rem) }
+#apology h2 { margin-block: 0 .4em }
+#apology fieldset { border: 0; margin: 0; padding: 0; min-width: 0 }
+#apology legend { padding: 0; margin-bottom: .5rem; color: var(--dark); font-weight: 600 }
+#apology label {
+  display: flex;
+  gap: .7em;
+  align-items: flex-start;
+  padding: .68rem 0;
+  border-top: 1px solid #cfbfa6;
+  font: 1rem/1.5 var(--sans);
+  cursor: pointer;
+}
+#apology input { flex: none; width: 1.22em; height: 1.22em; margin: .15em 0; accent-color: var(--dark) }
+#apology fieldset:disabled label { color: #68584d; cursor: default }
+#apology .boundary { margin-bottom: 1rem; color: var(--rust); font-weight: 600 }
+#apology .letter { padding: 1.15rem; background: var(--paper); margin: .5rem 0 1.3rem }
+#apology .letter .eyebrow { margin-bottom: .55rem }
+#apology .letter p:last-child { margin: 0; font: 1.4rem/1.45 var(--serif); color: var(--dark) }
+#apology .aside-note { color: var(--muted); font-size: .96rem; margin-bottom: .4rem }
+@media print {
+  #choices, #apology .aside-note, #apology .ink-link { display: none }
+}

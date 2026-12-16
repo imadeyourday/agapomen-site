@@ -204,7 +204,20 @@ def check_reading_routes(page, origin, width):
     follow(inquiry)
     read_here(["30", "33", "34"])
     destination("read/matthew/6")
-    print(f"Words, passage, supper replies and Journal return passed at {width}px")
+    # A request for no contact must replace even a fully revised draft.
+    page.get_by_role("link", name="Try revising an apology").click()
+    panel = page.locator("#apology")
+    for edit in panel.locator("fieldset input").all():
+        edit.press("Space")
+    draft = panel.locator("#message")
+    assert draft.inner_text().strip() == "I posted your photo without asking. I’m sorry. I’ve taken it down."
+    boundary = panel.get_by_role("checkbox", name="What if they asked for no contact?")
+    boundary.press("Space")
+    assert not draft.is_visible() and panel.get_by_text("Leave it unsent", exact=True).is_visible()
+    assert panel.locator("fieldset input").first.is_disabled()
+    boundary.press("Space")
+    assert draft.is_visible() and "Are we okay?" not in draft.inner_text()
+    print(f"Words, passage, supper replies, Journal return and apology passed at {width}px")
 
 
 def check_together(page, origin):
