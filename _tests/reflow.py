@@ -116,6 +116,18 @@ def check_reading_routes(page, origin):
     def destination(path):
         assert page.locator(f'main a[href="{bible + path}"]').first.is_visible(), path
 
+    def read_here(numbers):
+        details = page.locator(".read-here")
+        if details.count():
+            assert not details.locator(".passage").is_visible()
+            details.locator("summary").focus()
+            page.keyboard.press("Enter")
+        passage = page.locator(".passage")
+        assert passage.is_visible()
+        assert passage.locator(".verse-num").all_text_contents() == numbers
+        assert "World English Bible Updated" in passage.locator("figcaption").inner_text()
+        assert passage.locator("figcaption a").get_attribute("href").startswith(bible + "read/")
+
     for width in (320, 390, 1024):
         page.set_viewport_size({"width": width, "height": 850})
         page.goto(origin)
@@ -124,22 +136,39 @@ def check_reading_routes(page, origin):
         follow("/words/", ".site-nav")
         destination("study-acts4-24-v0.3")
         follow(james)
+        read_here(["26", "27"])
+        assert page.locator(".passage mark").all_text_contents() == ["religion", "religion"]
+        assert page.locator('main a[href^="mailto:hello@agapomen.org?subject=James"]').is_visible()
         destination("read/james/1#verse-27")
         destination("study-james1-26-v0.2#from=27")
         page.go_back()
         assert page.url == origin + "words/"
         follow("/about/#origin")
+        read_here(["7"])
         destination("read/1-john/4#verse-7")
         follow("/readings/", ".site-nav")
         assert page.locator('.site-nav [aria-current="page"]').inner_text() == "Read"
         follow(john)
+        read_here(["9", "10"])
         destination("read/john/21")
+        page.locator('a[href="#supper"]').click()
+        page.wait_for_url(origin + john.lstrip("/") + "#supper")
+        replies = page.locator("#supper details")
+        assert replies.count() == 3
+        for reply in replies.all():
+            reply.locator("summary").focus()
+            page.keyboard.press("Enter")
+            assert reply.locator("p").is_visible()
+            page.keyboard.press("Space")
+            assert not reply.locator("p").is_visible()
         follow(journal)
+        read_here(["17", "18", "19"])
         follow(john)
         follow("/journal/", ".site-nav")
         follow(journal)
         follow("/readings/", ".site-nav")
         follow(inquiry)
+        read_here(["30", "33", "34"])
         destination("read/matthew/6")
     print("Word, chapter, reading, Journal and return routes passed at 320, 390 and 1024px")
 
@@ -199,18 +228,22 @@ def main():
                 "https://bible.agapomen.org/#home", "/words/", "/readings/", "/journal/", "/about/"
             ], path
             assert page.locator("h1").count() == 1, path
-            for width in WIDTHS:
-                page.set_viewport_size({"width": width, "height": 900})
-                for spacing in ([False, True] if args.spacing else [False]):
-                    for scale in (1, 2):
-                        total += 1
-                        issues = page.evaluate(CHECK, {"scale": scale, "spacing": spacing})
-                        if issues:
-                            failed += 1
-                            extra = " +0.12em" if spacing else ""
-                            print(f"FAIL {path} {width}px {scale * 100}%{extra}")
-                            for issue in issues:
-                                print(f"  {issue}")
+            panels = page.locator("main details")
+            for expanded in ([False, True] if panels.count() else [False]):
+                if expanded:
+                    panels.evaluate_all("elements => elements.forEach(e => e.open = true)")
+                for width in WIDTHS:
+                    page.set_viewport_size({"width": width, "height": 900})
+                    for spacing in ([False, True] if args.spacing else [False]):
+                        for scale in (1, 2):
+                            total += 1
+                            issues = page.evaluate(CHECK, {"scale": scale, "spacing": spacing})
+                            if issues:
+                                failed += 1
+                                extra = " +0.12em" if spacing else ""
+                                print(f"FAIL {path} expanded={expanded} {width}px {scale * 100}%{extra}")
+                                for issue in issues:
+                                    print(f"  {issue}")
         print(f"Browser: {browser.version}")
         page.set_viewport_size({"width": 768, "height": 900})
         page.goto(origin + "corrections.html")

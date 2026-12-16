@@ -1,0 +1,45 @@
+/* Keep the text, its reference and the way back to the chapter together. */
+.prose .passage {
+  margin: 1.45rem 0 2rem;
+  color: var(--dark);
+}
+.prose .passage blockquote {
+  border-left: 2px solid var(--rust);
+  margin: 0;
+  padding: 0 0 0 clamp(.8rem, 2vw, 1.4rem);
+}
+.prose .passage blockquote p {
+  font: clamp(1.25rem, 1.6vw, 1.5rem)/1.52 var(--serif);
+}
+.passage p + p { margin-top: .85em }
+.passage .verse-num {
+  color: var(--rust);
+  font: 650 .75em/1 var(--sans);
+  vertical-align: .24em;
+  margin-right: .2em;
+}
+.passage mark {
+  color: inherit;
+  background: linear-gradient(transparent 56%, #f2cd98 56%);
+}
+.passage figcaption {
+  color: var(--muted);
+  font: .93rem/1.6 var(--sans);
+  margin: 1rem 0 0 clamp(.8rem, 2vw, 1.4rem);
+}
+.read-here {
+  border-block: 1px solid var(--line);
+  margin: 1.25rem 0;
+}
+.read-here summary {
+  color: var(--rust);
+  font: 600 1rem/1.55 var(--sans);
+  padding: .87rem 0;
+}
+.read-here summary:hover, .reading-experiment summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.prose .read-here .passage { margin: .25rem 0 1.5rem }
+.reading-experiment details + p { margin-top: 1.5rem }
+#supper { scroll-margin-block-start: 1rem }
