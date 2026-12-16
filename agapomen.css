@@ -77,8 +77,6 @@ h1{font-size:clamp(2.75rem,6vw,5.5rem)}
 .next-links{margin-top:2rem}
 .site-footer{border-top:1px solid var(--line);background:#efe6d6}
 .footer-inner{padding-block:2.3rem;gap:1.6rem}
-.footer-links{gap:.02rem}
-.footer-links a{min-height:2.4rem}
 @media(max-width:760px){
  .header-inner{padding:.75rem 0 .22rem;gap:.35rem}
  .brand{font-size:1.78rem}.brand img{width:2.25rem;height:2.25rem}
