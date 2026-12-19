@@ -2,6 +2,11 @@ name: Check reading layouts
 on: [push, pull_request]
 permissions:
   contents: read
+
+concurrency:
+  group: agapomen-pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   reflow:
     runs-on: ubuntu-24.04
@@ -10,10 +15,47 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-      - run: python3 _tests/site_links.py .
+      - name: Stage the public site
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          git archive HEAD -- .nojekyll .well-known CNAME ':(top,glob)*.html' ':(top,glob)*.css' about assets how-we-work journal mitra readings try words robots.txt sitemap.xml site.webmanifest |
+            tar -x -C "$RUNNER_TEMP/site"
+          git ls-files -z -- '*.html' | while IFS= read -r -d '' page; do
+            if [[ ! -f "$RUNNER_TEMP/site/$page" ]]; then
+              echo "Staging omitted tracked page: $page" >&2
+              exit 1
+            fi
+          done
+          test -f "$RUNNER_TEMP/site/.well-known/atproto-did"
+          test -z "$(find "$RUNNER_TEMP/site" -type l -print -quit)"
+      - run: python3 _tests/site_links.py "$RUNNER_TEMP/site"
       - run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           source "$RUNNER_TEMP/venv/bin/activate"
           pip install --only-binary=:all: playwright==1.56.0
-          python _tests/reflow.py . --spacing --chromium "$(which google-chrome)"
+          python _tests/reflow.py "$RUNNER_TEMP/site" --spacing --chromium "$(which google-chrome)"
+      - name: Archive the checked site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: tar -C "$RUNNER_TEMP/site" -cf "$RUNNER_TEMP/artifact.tar" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
+  deploy:
+    needs: reflow
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
