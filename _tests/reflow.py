@@ -168,7 +168,7 @@ def check_reading_routes(page, origin, width):
     destination("#home")
     assert page.locator("main img").evaluate("img => img.naturalWidth > 0")
     follow("/words/", ".site-nav")
-    destination("study-1john4-12-v0.2")
+    destination("study-1john4-12-v0.3")
     follow(james)
     read_here(["26", "27"])
     assert page.locator(".passage mark").all_text_contents() == ["religion", "religion"]
