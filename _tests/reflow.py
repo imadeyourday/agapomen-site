@@ -168,7 +168,7 @@ def check_reading_routes(page, origin, width):
     destination("#home")
     assert page.locator("main img").evaluate("img => img.naturalWidth > 0")
     follow("/words/", ".site-nav")
-    destination("study-1john4-12-v0.3")
+    destination("study-1john4-12-v0.4")
     follow(james)
     read_here(["26", "27"])
     assert page.locator(".passage mark").all_text_contents() == ["religion", "religion"]
@@ -316,7 +316,7 @@ def main():
             if not response.ok:
                 raise RuntimeError(f"{path} returned HTTP {response.status}")
             menu = page.locator(".site-nav a")
-            assert menu.all_text_contents() == ["Living Bible", "Words", "Read", "Journal", "About"], path
+            assert menu.all_text_contents() == ["Bible Wide Open", "Words", "Read", "Journal", "About"], path
             assert menu.evaluate_all("links => links.map(a => a.getAttribute('href'))") == [
                 "https://bible.agapomen.org/#home", "/words/", "/readings/", "/journal/", "/about/"
             ], path
