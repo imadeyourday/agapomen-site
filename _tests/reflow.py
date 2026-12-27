@@ -247,7 +247,14 @@ def check_together(page, origin):
     help_section = page.locator("#accessible-books")
     assert help_section.locator('a[href="tel:+18886577323"]').is_visible()
     assert help_section.locator('a[href="https://www.loc.gov/nls/how-to-enroll/"]').is_visible()
-    print("Read together, enlarge the text and reach the library directly")
+    help_section.locator('a[href="#listen"]').click()
+    page.wait_for_url(origin + "free-reading.html#listen")
+    assert page.locator("header.page-lead a[href='#listen']").is_visible()
+    assert page.locator('#listen a[href="https://bible.agapomen.org/#book=1JN&chapter=4&verse=12&edition=webu-complete-2026-11-22"]').is_visible()
+    assert page.locator('main a[href="https://bible.agapomen.org/#words"]').is_visible()
+    assert page.locator('#listen a[href="/words/"]').is_visible()
+    assert page.locator("#moving").is_visible()
+    print("Read together, enlarge text, reach the library and find spoken or personal readings")
 
 
 def check_correction(page, origin, path):
