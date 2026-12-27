@@ -253,6 +253,8 @@ def check_together(page, origin):
     assert page.locator('#listen a[href="https://bible.agapomen.org/#book=1JN&chapter=4&verse=12&edition=webu-complete-2026-11-22"]').is_visible()
     assert page.locator('main a[href="https://bible.agapomen.org/#words"]').is_visible()
     assert page.locator('#listen a[href="/words/"]').is_visible()
+    for control in ("Text and page", "Voice and speed"):
+        assert page.locator("#listen").get_by_text(control, exact=True).is_visible()
     assert page.locator("#moving").is_visible()
     print("Read together, enlarge text, reach the library and find spoken or personal readings")
 
