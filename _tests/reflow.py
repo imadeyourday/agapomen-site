@@ -168,6 +168,11 @@ def check_reading_routes(page, origin, width):
     destination("#home")
     assert page.locator("main img").evaluate("img => img.naturalWidth > 0")
     follow("/words/", ".site-nav")
+    # A newcomer can try a wording in the reader, not just read an essay.
+    destination("#book=1JN&chapter=4&verse=12&edition=webu-complete-2026-11-22")
+    destination("#words")
+    for label in ("Open 1 John 4:12", "Browse word choices"):
+        assert page.get_by_role("link", name=label, exact=True).is_visible(), label
     destination("study-1john4-12-v0.4")
     follow(james)
     read_here(["26", "27"])
